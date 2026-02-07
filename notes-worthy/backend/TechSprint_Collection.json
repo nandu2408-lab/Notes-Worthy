@@ -1,0 +1,314 @@
+{
+	"info": {
+		"_postman_id": "techsprint-final-v6",
+		"name": "TechSprint Final (Auth, Notes, Work) - Updated",
+		"description": "Updated API: Auth (Section/SubjectCode), Notes (PDF URL, No Topics), and Unified Work.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Auth",
+			"item": [
+				{
+					"name": "Teacher Signup",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"",
+									"// Auto-save Subject Code to variables",
+									"if (jsonData.subjectCode) {",
+									"    pm.collectionVariables.set(\"subjectCode\", jsonData.subjectCode);",
+									"    console.log(\"Subject Code Auto-Saved: \" + jsonData.subjectCode);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"teacher_final_v2@test.com\",\n    \"password\": \"password123\",\n    \"firstName\": \"Rahul\",\n    \"middleName\": \"K\",\n    \"lastName\": \"Sharma\",\n    \"gender\": \"Male\",\n    \"dob\": \"1990-01-01\",\n    \"phone\": \"9876543210\",\n    \"section\": \"A\",\n    \"subjectName\": \"Physics\",\n    \"subjectCode\": \"PHY-101\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/api/auth/signup",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"signup"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Teacher Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"",
+									"// Save Token",
+									"if (jsonData.token) {",
+									"    pm.collectionVariables.set(\"token\", jsonData.token);",
+									"    console.log(\"Token Auto-Saved\");",
+									"}",
+									"",
+									"// Save Subject Code from Login Response",
+									"if (jsonData.subjectCode) {",
+									"    pm.collectionVariables.set(\"subjectCode\", jsonData.subjectCode);",
+									"    console.log(\"Subject Code Auto-Saved from Login\");",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"teacher_final_v2@test.com\",\n    \"password\": \"password123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/api/auth/login",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "2. Notes",
+			"item": [
+				{
+					"name": "Create Note",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"noteName\": \"Thermodynamics Basics\",\n    \"topicName\": \"Thermodynamics Basics\",\n    \"subTopicsCovered\": [\"Enthalpy\", \"Entropy\", \"Laws of Motion\"],\n    \"pdfUrl\": \"https://res.cloudinary.com/demo/image/upload/sample.pdf\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/api/notes",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"notes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Notes (By Subject Code)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/api/notes?subjectCode={{subjectCode}}",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"notes"
+							],
+							"query": [
+								{
+									"key": "subjectCode",
+									"value": "{{subjectCode}}"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "3. Work (Assessments & Assignments)",
+			"item": [
+				{
+					"name": "Create Assignment",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Lab Report 1\",\n    \"type\": \"Assignment\",\n    \"maxMarks\": 20,\n    \"dueDate\": \"2025-02-15\",\n    \"submissionLink\": \"https://forms.google.com/xyz\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/api/work",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"work"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Assessment",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Mid-Sem Exam\",\n    \"type\": \"Assessment\",\n    \"maxMarks\": 50,\n    \"dueDate\": \"2025-03-01\",\n    \"submissionLink\": \"https://forms.google.com/abc\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/api/work",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"work"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Only Assessments (Filter)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/api/work?subjectCode={{subjectCode}}&type=Assessment",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"work"
+							],
+							"query": [
+								{
+									"key": "subjectCode",
+									"value": "{{subjectCode}}"
+								},
+								{
+									"key": "type",
+									"value": "Assessment"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Only Assignments (Filter)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/api/work?subjectCode={{subjectCode}}&type=Assignment",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"work"
+							],
+							"query": [
+								{
+									"key": "subjectCode",
+									"value": "{{subjectCode}}"
+								},
+								{
+									"key": "type",
+									"value": "Assignment"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "url",
+			"value": "https://techsprint001.vercel.app"
+		},
+		{
+			"key": "token",
+			"value": ""
+		},
+		{
+			"key": "subjectCode",
+			"value": ""
+		}
+	]
+}

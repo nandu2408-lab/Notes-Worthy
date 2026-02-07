@@ -1,0 +1,79 @@
+Teacher -> Subject -> Topic -> Notes -> Comments
+
+Subject -> Assessment
+
+Subject -> Assignment
+
+Teacher 
+* First name
+* Middle name
+* Last name
+* DOB
+* Gender
+* Email
+* Phone number
+* Subject name
+* Subject code
+* Password
+* Joined At
+* Teacher [id]
+
+Subject
+* Subject name
+* Subject code 
+* Subject [id]
+* Teacher [id]
+
+Topic
+* Topic name
+* Topic [id]
+* Subject [id]
+* Created At
+
+Notes
+* Note name
+* Note [id]
+* Topic [id]
+* Url
+* Created At
+
+Comments
+* Comment [id]
+* Student [id]
+* Note [id]
+* Comment
+* Created At
+
+Assessment
+* Assessment Name
+* Assessment [id]
+* Subject [id]
+* Max Marks
+* Due Date
+* Google form submission link
+* Created At
+
+Assignment
+* Assignment Name
+* Assignment [id]
+* Subject [id]
+* Max Marks
+* Due Date
+* Google form submission link
+* Created At
+
+New Wireframe
+Notes
+* note [id]
+* Subject [id] from teacher profile
+* Subject code from teacher profile
+* note name
+* topic name 
+* topic [id]
+* topics covered array []
+* Url for notes pdf
+* Created at
+
+Assignment and Assessment
+* Just them both into one collcetion as thier all the fields are similar
+* Type: Assessment | Assignment to diffferentiate between them 
